@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>후쿠오카 가족여행 · 2027.1.17 – 1.20</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Shippori+Mincho:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --washi:#f6f0e4;
+    --washi-deep:#efe6d4;
+    --ink:#2b2622;
+    --ink-soft:#5c544c;
+    --shu:#c8452f;        /* 朱色 vermilion */
+    --shu-soft:#e8b4a6;
+    --ai:#26415f;         /* 藍色 indigo */
+    --ai-soft:#d6dee8;
+    --matcha:#7a8a4f;
+    --gold:#b08a3e;
+    --line:#d9cdb7;
+    --serif:"Noto Serif KR","Shippori Mincho","Apple SD Gothic Neo",serif;
+    --jp:"Shippori Mincho","Noto Serif KR",serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--serif);
+    color:var(--ink);
+    background-color:var(--washi);
+    /* 와시(和紙) 종이 질감 */
+    background-image:
+      radial-gradient(rgba(140,110,70,.06) 1px, transparent 1.2px),
+      radial-gradient(rgba(140,110,70,.04) 1px, transparent 1.4px);
+    background-size:7px 7px, 13px 13px;
+    background-position:0 0, 3px 5px;
+    line-height:1.75;
+    font-size:17px;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ───────── 헤더: 청해파(青海波) 물결무늬 ───────── */
+  .hero{
+    position:relative;
+    color:#fff;
+    text-align:center;
+    padding:56px 20px 92px;
+    background-color:var(--ai);
+    background-image:
+      radial-gradient(circle at 100% 150%, var(--ai) 24%, #2f5175 25%, #2f5175 28%, var(--ai) 29%, var(--ai) 36%, #2f5175 37%, #2f5175 40%, transparent 41%),
+      radial-gradient(circle at 0 150%, var(--ai) 24%, #2f5175 25%, #2f5175 28%, var(--ai) 29%, var(--ai) 36%, #2f5175 37%, #2f5175 40%, transparent 41%),
+      radial-gradient(circle at 50% 100%, #2f5175 10%, var(--ai) 11%, var(--ai) 23%, #2f5175 24%, #2f5175 30%, var(--ai) 31%, var(--ai) 43%, #2f5175 44%, #2f5175 50%, var(--ai) 51%, var(--ai) 63%, #2f5175 64%, #2f5175 71%, transparent 71%),
+      radial-gradient(circle at 100% 50%, #2f5175 5%, var(--ai) 6%, var(--ai) 15%, #2f5175 16%, #2f5175 20%, var(--ai) 21%, var(--ai) 30%, #2f5175 31%, #2f5175 35%, var(--ai) 36%, var(--ai) 45%, #2f5175 46%, #2f5175 49%, transparent 50%),
+      radial-gradient(circle at 0 50%, #2f5175 5%, var(--ai) 6%, var(--ai) 15%, #2f5175 16%, #2f5175 20%, var(--ai) 21%, var(--ai) 30%, #2f5175 31%, #2f5175 35%, var(--ai) 36%, var(--ai) 45%, #2f5175 46%, #2f5175 49%, transparent 50%);
+    background-size:64px 32px;
+    overflow:hidden;
+  }
+  .hero::after{ /* 아래쪽 종이 물결 경계 */
+    content:"";
+    position:absolute;left:0;right:0;bottom:-1px;height:46px;
+    background:var(--washi);
+    -webkit-mask:radial-gradient(28px 24px at 50% 0, transparent 98%, #000) 0 0/56px 46px repeat-x;
+            mask:radial-gradient(28px 24px at 50% 0, transparent 98%, #000) 0 0/56px 46px repeat-x;
+  }
+  .sun{
+    width:120px;height:120px;border-radius:50%;
+    background:var(--shu);
+    margin:0 auto 18px;
+    box-shadow:0 0 0 8px rgba(255,255,255,.08), 0 0 0 16px rgba(255,255,255,.04);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--jp);font-weight:800;font-size:32px;letter-spacing:.08em;
+    color:#fff6ee;
+  }
+  .hero .kicker{
+    font-family:var(--jp);letter-spacing:.5em;font-size:14px;opacity:.85;margin-bottom:6px;
+  }
+  .hero h1{
+    font-weight:900;font-size:clamp(30px,7vw,46px);letter-spacing:.06em;line-height:1.3;
+  }
+  .hero .date{
+    margin-top:12px;display:inline-block;
+    border:1px solid rgba(255,255,255,.5);
+    padding:4px 16px;border-radius:999px;font-size:15px;letter-spacing:.05em;
+    background:rgba(0,0,0,.12);
+  }
+  .hero .msg{margin-top:16px;font-size:15px;opacity:.92}
+
+  main{max-width:760px;margin:0 auto;padding:8px 18px 60px}
+
+  /* ───────── 섹션 제목 ───────── */
+  .sec-title{
+    display:flex;align-items:center;gap:12px;
+    margin:44px 0 18px;
+    font-size:22px;font-weight:800;color:var(--ai);
+  }
+  .sec-title .jp{
+    font-family:var(--jp);font-size:13px;color:var(--shu);letter-spacing:.2em;font-weight:600;
+  }
+  .sec-title::after{
+    content:"";flex:1;height:1px;
+    background:repeating-linear-gradient(90deg,var(--line) 0 6px,transparent 6px 10px);
+  }
+
+  /* ───────── 카드 ───────── */
+  .card{
+    background:#fffdf8;
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:20px 20px;
+    position:relative;
+    box-shadow:0 1px 0 rgba(0,0,0,.03), 0 6px 18px -12px rgba(80,60,30,.25);
+  }
+  .grid2{display:grid;gap:14px;grid-template-columns:1fr}
+  @media (min-width:620px){.grid2{grid-template-columns:1fr 1fr}}
+
+  /* 항공권 */
+  .ticket{padding:18px 20px 16px;overflow:hidden}
+  .ticket::before{ /* 표 절취선 */
+    content:"";position:absolute;top:0;bottom:0;right:84px;
+    border-left:2px dashed var(--line);
+  }
+  .ticket .tag{
+    display:inline-block;font-size:13px;font-weight:700;color:#fff;
+    padding:2px 10px;border-radius:3px;margin-bottom:8px;
+  }
+  .tag.go{background:var(--shu)}
+  .tag.back{background:var(--ai)}
+  .ticket .day{font-size:15px;color:var(--ink-soft)}
+  .route{display:flex;align-items:center;gap:10px;margin:6px 0 4px;padding-right:84px}
+  .route .t{font-size:26px;font-weight:900;line-height:1.1}
+  .route .c{font-size:13px;color:var(--ink-soft)}
+  .route .arrow{flex:1;height:1px;background:var(--ink-soft);position:relative;min-width:24px}
+  .route .arrow::after{content:"✈";position:absolute;left:-4px;top:-12px;font-size:15px;color:var(--shu);animation:fly 3.2s cubic-bezier(.45,.05,.35,1) infinite}
+  .route .arrow::before{content:"";position:absolute;left:0;top:0;height:1px;width:0;background:var(--shu);animation:trail 3.2s cubic-bezier(.45,.05,.35,1) infinite}
+  .ticket .meta{font-size:14px;color:var(--ink-soft)}
+  .ticket .side{
+    position:absolute;right:0;top:0;bottom:0;width:84px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    font-size:12px;color:var(--ink-soft);text-align:center;line-height:1.4;
+  }
+  .ticket .side b{font-size:16px;color:var(--ink)}
+
+  /* 숙소 */
+  .hotel{display:flex;gap:16px;align-items:flex-start}
+  .hotel .icon{
+    flex:none;width:56px;height:56px;border-radius:6px;
+    background:var(--ai-soft);display:flex;align-items:center;justify-content:center;
+  }
+  .hotel h3{font-size:20px;font-weight:800}
+  .hotel h3 small{font-family:var(--jp);font-size:13px;color:var(--ink-soft);font-weight:600;margin-left:6px;white-space:nowrap;display:inline-block}
+  .hotel ul{list-style:none;margin-top:8px;font-size:15px;color:var(--ink-soft)}
+  .hotel li{padding-left:16px;position:relative}
+  .hotel li::before{content:"・";position:absolute;left:0;color:var(--shu)}
+
+  /* ───────── 일차 탭 ───────── */
+  .tabs{
+    position:sticky;top:0;z-index:5;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:6px;
+    padding:10px 0;background:linear-gradient(var(--washi) 80%, transparent);
+  }
+  .tab{
+    font-family:var(--serif);
+    border:1px solid var(--line);background:#fffdf8;color:var(--ink);
+    border-radius:6px;padding:8px 4px;cursor:pointer;text-align:center;line-height:1.25;
+    font-size:15px;font-weight:700;transition:all .15s;
+  }
+  .tab small{display:block;font-weight:400;font-size:12px;color:var(--ink-soft)}
+  .tab[aria-selected="true"]{background:var(--shu);border-color:var(--shu);color:#fff}
+  .tab[aria-selected="true"] small{color:#ffe9e2}
+
+  .day-panel{display:none;animation:fade .35s ease}
+  .day-panel.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .day-head{
+    display:flex;align-items:center;gap:14px;margin:14px 0 6px;
+  }
+  .hanko{ /* 도장(判子) */
+    flex:none;width:58px;height:58px;border-radius:8px;
+    border:2.5px solid var(--shu);color:var(--shu);
+    display:flex;align-items:center;justify-content:center;flex-direction:column;
+    font-family:var(--jp);font-weight:800;line-height:1.05;font-size:15px;
+    transform:rotate(-6deg);
+    background:rgba(200,69,47,.04);
+  }
+  .hanko span{font-size:22px}
+  .day-head h2{font-size:21px;font-weight:800;line-height:1.35}
+  .day-head p{font-size:14px;color:var(--ink-soft)}
+
+  /* 타임라인 */
+  .timeline{list-style:none;margin:16px 0 0;position:relative;padding-left:0}
+  .timeline::before{
+    content:"";position:absolute;left:66px;top:6px;bottom:6px;width:2px;
+    background:linear-gradient(var(--shu-soft),var(--ai-soft));
+  }
+  .stop{display:grid;grid-template-columns:56px 22px 1fr;gap:0 10px;padding:10px 0}
+  .stop .time{font-weight:800;font-size:16px;text-align:right;color:var(--ai);padding-top:1px}
+  .stop .dot{
+    width:14px;height:14px;border-radius:50%;margin-top:6px;justify-self:center;
+    background:#fffdf8;border:3px solid var(--shu);position:relative;z-index:1;
+  }
+  .stop.key .dot{background:var(--shu)}
+  .stop .what{background:#fffdf8;border:1px solid var(--line);border-radius:6px;padding:10px 14px}
+  .stop .what b{font-size:17px;display:block}
+  .stop .what span{font-size:15px;color:var(--ink-soft)}
+  .stop .what .tip{
+    display:inline-block;margin-top:6px;font-size:13px;color:var(--matcha);
+    border:1px solid #c9d1ad;background:#f4f6ea;border-radius:4px;padding:1px 8px;
+  }
+
+  /* ───────── 안내 ───────── */
+  .notes{display:grid;gap:12px}
+  .note{display:flex;gap:12px;align-items:flex-start}
+  .note .n{
+    flex:none;width:30px;height:30px;border-radius:50%;
+    background:var(--ai);color:#fff;font-weight:800;font-size:15px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .note p{font-size:16px}
+  .note p b{color:var(--shu)}
+
+  .checklist{columns:2;column-gap:20px;list-style:none;font-size:16px}
+  @media (max-width:420px){.checklist{columns:1}}
+  .checklist li{break-inside:avoid;padding:4px 0 4px 28px;position:relative}
+  .checklist li::before{
+    content:"";position:absolute;left:0;top:9px;width:16px;height:16px;
+    border:2px solid var(--ai);border-radius:3px;background:#fffdf8;
+  }
+
+  footer{
+    text-align:center;margin-top:48px;padding-top:26px;border-top:1px solid var(--line);
+    color:var(--ink-soft);font-size:15px;
+  }
+  footer .jp{font-family:var(--jp);font-size:22px;color:var(--shu);letter-spacing:.3em;display:block;margin-bottom:6px}
+
+  /* 매화(梅) 장식 */
+  .ume{position:absolute;opacity:.9;pointer-events:none}
+  .ume.a{top:18px;left:14px;width:54px}
+  .ume.b{top:64px;right:20px;width:38px;opacity:.7}
+  .ume.c{bottom:52px;right:38px;width:30px;opacity:.6}
+
+  /* ───────── 숙소 사진 갤러리 (터치·스와이프) ───────── */
+  .hotel-gallery{padding:8px 8px 12px;margin-bottom:14px}
+  .hg-frame{
+    position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:4px;
+    background:var(--washi-deep);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;
+  }
+  .hg-frame:active{cursor:grabbing}
+  .hg-track{position:absolute;inset:0;display:flex;transition:transform .55s cubic-bezier(.22,.8,.2,1);will-change:transform}
+  .hg-track.dragging{transition:none}
+  .hg-slide{flex:0 0 100%;height:100%;overflow:hidden;position:relative}
+  .hg-slide img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;transform:scale(1.1)}
+  .hg-slide.on img{animation:kb 6s ease-out forwards}
+  @keyframes kb{from{transform:scale(1.12) translate(1%,1%)}to{transform:scale(1) translate(0,0)}}
+  .hg-frame::after{ /* 아래쪽 은은한 그늘 */
+    content:"";position:absolute;inset:auto 0 0 0;height:40%;
+    background:linear-gradient(transparent,rgba(20,25,35,.45));pointer-events:none;
+  }
+  .hg-badge{
+    position:absolute;top:12px;right:12px;z-index:2;
+    width:64px;height:64px;border-radius:8px;transform:rotate(6deg);
+    background:var(--shu);color:#fff;font-family:var(--jp);font-weight:800;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    font-size:16px;line-height:1.1;box-shadow:0 6px 14px -4px rgba(0,0,0,.4);pointer-events:none;
+  }
+  .hg-badge span{font-size:10px;letter-spacing:.05em;opacity:.9}
+  .hg-count{
+    position:absolute;top:12px;left:12px;z-index:2;pointer-events:none;
+    background:rgba(20,25,35,.5);color:#fff;font-size:13px;padding:2px 10px;border-radius:999px;
+    font-variant-numeric:tabular-nums;
+  }
+  .hg-nav{
+    position:absolute;top:50%;z-index:3;transform:translateY(-50%);
+    width:38px;height:38px;border-radius:50%;border:0;cursor:pointer;
+    background:rgba(255,253,248,.85);color:var(--ai);font-size:22px;line-height:38px;text-align:center;
+    box-shadow:0 4px 12px -4px rgba(0,0,0,.35);transition:transform .2s, background .2s;
+  }
+  .hg-nav:hover{background:#fff;transform:translateY(-50%) scale(1.08)}
+  .hg-nav.prev{left:10px}
+  .hg-nav.next{right:10px}
+  .hg-bar{position:absolute;left:12px;right:12px;bottom:12px;z-index:3;display:flex;gap:6px}
+  .hg-bar button{
+    flex:1;height:14px;border:0;padding:5px 0;background:none;cursor:pointer;
+  }
+  .hg-bar button i{display:block;height:4px;border-radius:4px;background:rgba(255,255,255,.4);overflow:hidden;position:relative}
+  .hg-bar button i::after{
+    content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left;
+  }
+  .hg-bar button.done i::after{transform:scaleX(1)}
+  .hg-bar button.on i::after{animation:barfill var(--dur,5s) linear forwards}
+  .hg-frame.paused .hg-bar button.on i::after{animation:none;transform:scaleX(1)}
+  @keyframes barfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .hg-hint{
+    position:absolute;left:50%;bottom:30px;z-index:3;transform:translateX(-50%);
+    color:#fff;font-size:13px;background:rgba(20,25,35,.45);padding:3px 12px;border-radius:999px;
+    pointer-events:none;animation:hint 3.2s 1.2s ease both;white-space:nowrap;
+  }
+  @keyframes hint{0%{opacity:0;transform:translate(-50%,6px)}15%,75%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+  .hg-slide.broken{background:repeating-linear-gradient(45deg,var(--washi-deep) 0 12px,var(--washi) 12px 24px)}
+  .hg-slide.broken img{opacity:0}
+  .hg-fallback{
+    position:absolute;inset:0;z-index:4;display:none;flex-direction:column;align-items:center;justify-content:center;
+    gap:6px;text-align:center;padding:20px;color:var(--ink);background:rgba(246,240,228,.92);
+  }
+  .hg-fallback span{font-size:14px;color:var(--ink-soft);line-height:1.6}
+  .hg-fallback a{margin-top:6px;color:#fff;background:var(--ai);padding:7px 14px;border-radius:999px;font-size:14px;text-decoration:none}
+  .hg-frame.all-broken .hg-fallback{display:flex}
+  .hg-frame.all-broken .hg-nav,.hg-frame.all-broken .hg-bar,.hg-frame.all-broken .hg-hint,.hg-frame.all-broken .hg-count{display:none}
+  .hotel-gallery figcaption{padding:10px 6px 0;font-size:15px;color:var(--ink-soft)}
+  .hotel-gallery figcaption b{color:var(--ink)}
+  .hotel-gallery figcaption small{display:block;font-size:12px;opacity:.75;margin-top:2px}
+
+  /* 숙소 카드 (사진 + 주소 한 장에) */
+  .hotel-card{padding:16px 16px 18px}
+  .hc-head{margin-bottom:12px}
+  .hc-tag{
+    display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:#fff;
+    background:var(--ai);padding:3px 12px;border-radius:999px;margin-bottom:8px;
+  }
+  .hc-tag em{font-style:normal;font-family:var(--jp);font-weight:600;opacity:.8;font-size:12px}
+  .hotel-card h3{font-size:22px;font-weight:900;line-height:1.3}
+  .hotel-card h3 small{font-family:var(--jp);font-size:13px;color:var(--ink-soft);font-weight:600;margin-left:6px;white-space:nowrap;display:inline-block}
+  .hc-room{display:inline-block;margin-top:4px;font-size:14px;color:var(--shu);font-weight:700}
+  .hotel-card .addr{margin-top:14px}
+
+  /* 숙소 정보: 체크인·아웃 + 주소 복사 */
+  .hinfo{flex:1;min-width:0}
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .facts div{background:var(--washi);border:1px solid var(--line);border-radius:6px;padding:8px 12px;text-align:center}
+  .facts span{display:block;font-size:13px;color:var(--ink-soft)}
+  .facts b{font-size:22px;color:var(--ai);font-weight:900;letter-spacing:.02em}
+  .addr{margin-top:12px}
+  .addr-label{font-size:14px;font-weight:700;color:var(--ink)}
+  .addr-label small{font-weight:400;color:var(--ink-soft);font-size:12px}
+  .addr-text{
+    margin-top:6px;padding:10px 12px;border:1.5px dashed var(--shu-soft);border-radius:6px;
+    background:#fff;font-family:var(--jp);font-size:16px;word-break:keep-all;cursor:pointer;
+    user-select:all;-webkit-user-select:all;transition:background .2s,border-color .2s;
+  }
+  .addr-text:hover{border-color:var(--shu)}
+  .addr-text.copied{background:#fdf0ec;border-color:var(--shu)}
+  .addr-text span{white-space:nowrap}
+  @media (max-width:520px){.hotel .icon{display:none}}
+  .addr-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  .addr-btns button,.addr-btns a{
+    font-family:var(--serif);font-size:15px;font-weight:700;text-align:center;text-decoration:none;
+    padding:9px 6px;border-radius:6px;cursor:pointer;transition:transform .15s, box-shadow .15s;
+  }
+  .addr-btns button{background:var(--shu);color:#fff;border:0}
+  .addr-btns a{background:#fff;color:var(--ai);border:1.5px solid var(--ai)}
+  .addr-btns button:active,.addr-btns a:active{transform:scale(.96)}
+  .toast{
+    position:fixed;left:50%;bottom:28px;z-index:50;transform:translate(-50%,20px);opacity:0;
+    background:var(--ink);color:#fff;padding:10px 20px;border-radius:999px;font-size:15px;
+    transition:opacity .3s, transform .3s;pointer-events:none;box-shadow:0 10px 24px -10px rgba(0,0,0,.5);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ───────── 여행 도우미 위젯 (엔화·날씨 같은 크기·같은 모양) ───────── */
+  .tools{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+  .tool{padding:18px;min-width:0}
+  .tool-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+  .tool-title{font-size:18px;font-weight:800;color:var(--ai);display:flex;align-items:center;gap:10px;line-height:1.25}
+  .tool-ico{
+    flex:none;width:40px;height:40px;border-radius:10px;background:var(--washi);border:1px solid var(--line);
+    display:inline-flex;align-items:center;justify-content:center;font-size:21px;
+  }
+  .t-sub{display:block;font-size:12px;font-weight:600;color:var(--matcha);margin-top:2px}
+  .t-sub::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--matcha);margin-right:5px;vertical-align:middle;animation:blink 1.6s infinite}
+  @keyframes blink{50%{opacity:.25}}
+  .t-badge{
+    flex:none;font-size:13px;font-weight:700;color:#fff;background:var(--ink);text-decoration:none;
+    padding:6px 12px;border-radius:999px;white-space:nowrap;
+  }
+  .t-badge b{color:#ffd2c7}
+  .t-badge.link:active{transform:scale(.95)}
+  .t-sub2{font-size:13px;font-weight:800;color:var(--ink-soft);margin:16px 0 8px;display:flex;align-items:center;gap:8px}
+  .t-sub2 small{font-weight:400;font-size:12px}
+  .t-sub2::after{content:"";flex:1;height:1px;background:var(--line);order:1}
+  .fx-reset{
+    order:2;flex:none;font-family:var(--serif);font-size:13px;font-weight:700;cursor:pointer;
+    color:var(--shu);background:#fff;border:1.5px solid var(--shu-soft);border-radius:999px;padding:4px 12px;
+    transition:transform .15s, background .2s;
+  }
+  .fx-reset:hover{background:#fdf0ec}
+  .fx-reset:active{transform:scale(.94)}
+  .fx-tiles button.tap{animation:tap .35s ease}
+  @keyframes tap{40%{transform:scale(.92);background:#fdf0ec;border-color:var(--shu)}}
+  .tiles{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+  @media (min-width:620px){.tiles{grid-template-columns:repeat(6,minmax(0,1fr))}}
+  .tiles>*{
+    background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 6px;text-align:center;
+    display:flex;flex-direction:column;align-items:center;gap:2px;font-family:var(--serif);color:var(--ink);
+  }
+
+  /* 엔화 */
+  .t-sub.nh{color:#1f7a4a}
+  .t-sub.nh::before{background:#1f7a4a}
+  .fx-mode{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--washi);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:10px}
+  .fx-mode button{
+    font-family:var(--serif);font-size:14px;font-weight:700;padding:8px 4px;border:0;border-radius:9px;cursor:pointer;
+    background:none;color:var(--ink-soft);transition:background .2s,color .2s,box-shadow .2s;white-space:nowrap;
+  }
+  .fx-mode button.on{background:#fff;color:var(--shu);box-shadow:0 2px 8px -3px rgba(0,0,0,.25)}
+  .fx-io{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+  @media (min-width:620px){.fx-io{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center}}
+  .fx-row{
+    display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:10px;
+    padding:10px 14px;transition:border-color .2s, box-shadow .2s;
+  }
+  .fx-row:focus-within{border-color:var(--shu);box-shadow:0 0 0 3px rgba(200,69,47,.12)}
+  .fx-row.krw:focus-within{border-color:var(--ai);box-shadow:0 0 0 3px rgba(38,65,95,.12)}
+  .cur{flex:none;width:56px;font-size:14px;color:var(--ink-soft);display:flex;align-items:center;gap:5px}
+  .cur b{
+    width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    background:var(--shu);color:#fff;font-size:15px;
+  }
+  .krw .cur b{background:var(--ai)}
+  .fx-row input{
+    flex:1;min-width:0;border:0;outline:0;background:none;text-align:right;
+    font-family:var(--serif);font-size:30px;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums;
+  }
+  .fx-mid{text-align:center;color:var(--ink-soft);font-size:18px;line-height:1}
+  .fx-tiles button{cursor:pointer;transition:transform .15s, background .2s, border-color .2s}
+  .fx-tiles button b{font-size:15px}
+  .fx-tiles button span{font-size:13px;color:var(--ai);font-weight:700;font-variant-numeric:tabular-nums}
+  .fx-tiles button:hover{border-color:var(--shu-soft)}
+  .fx-tiles button:active{transform:scale(.95)}
+  .fx-tiles button.sel{background:var(--shu);border-color:var(--shu);color:#fff}
+  .fx-tiles button.sel span{color:#ffe1d9}
+  .bump{animation:bump .35s ease}
+  @keyframes bump{40%{transform:scale(1.05)}}
+
+  /* 날씨 */
+  .wx-now{display:flex;align-items:center;gap:14px}
+  .wx-emoji{font-size:58px;line-height:1;animation:bob 5s ease-in-out infinite;filter:drop-shadow(0 6px 8px rgba(0,0,0,.12))}
+  .wx-temp{font-size:48px;font-weight:900;color:var(--ai);line-height:1}
+  .wx-temp small{font-size:20px;font-weight:700;margin-left:2px}
+  .wx-desc{font-size:15px;color:var(--ink-soft);margin-top:4px;word-break:keep-all}
+  .wx-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .wx-meta span{font-size:13px;background:var(--washi);border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--ink-soft)}
+  .wx-meta:empty{display:none}
+  .wx-hours,.wx-days{display:flex;gap:6px;overflow-x:auto;padding:12px 2px 6px;scroll-snap-type:x proximity;scrollbar-width:thin}
+  .wx-hours>div{
+    flex:0 0 54px;scroll-snap-align:start;text-align:center;border-radius:10px;padding:6px 2px;
+    background:#fff;border:1px solid var(--line);font-size:12px;color:var(--ink-soft);white-space:nowrap;
+  }
+  .wx-hours>div.now{background:var(--ai);border-color:var(--ai);color:#fff}
+  .wx-hours>div.now .t{color:#fff}
+  .wx-hours>div.day{border-color:var(--shu-soft)}
+  .wx-hours .e{font-size:20px;display:block;margin:2px 0}
+  .wx-hours .t{font-weight:800;font-size:14px;color:var(--ink)}
+  .wx-hours .rp{display:block;font-size:11px;color:#4b7aa8}
+  .wx-hours>div.now .rp{color:#cfe0f5}
+  .wx-2day{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+  .wx-2day:empty{display:none}
+  .wx-big{
+    border:1px solid var(--line);border-radius:10px;padding:10px 10px 8px;background:#fff;text-align:center;
+    display:flex;flex-direction:column;align-items:center;gap:2px;
+  }
+  .wx-big.tmr{background:linear-gradient(160deg,#fff,#eef2f7);border-color:#c6d2e0}
+  .wx-big .lbl{font-size:12px;font-weight:800;color:#fff;background:var(--shu);padding:0 10px;border-radius:999px}
+  .wx-big.tmr .lbl{background:var(--ai)}
+  .wx-big .e{font-size:34px;line-height:1.2;animation:bob 5s ease-in-out infinite}
+  .wx-big.tmr .e{animation-delay:-2.5s}
+  .wx-big b{font-size:14px;line-height:1.35;word-break:keep-all}
+  .wx-big .t{font-size:15px;color:var(--ink-soft)}
+  .wx-big em{font-style:normal;font-weight:900}
+  .wx-big .hi,.wx-day .hi{color:var(--shu)} .wx-big .lo,.wx-day .lo{color:var(--ai)}
+  .wx-big .rp{font-size:12px;color:#4b7aa8}
+  .wx-tiles>div small{font-size:11px;color:var(--ink-soft)}
+  .wx-tiles>div .v{font-size:17px;font-weight:900;font-variant-numeric:tabular-nums}
+  .wx-tiles>div .v i{font-style:normal;font-size:11px;font-weight:600;color:var(--ink-soft);margin-left:1px}
+  .grade{font-size:12px;font-weight:800;color:#fff;padding:0 9px;border-radius:999px;line-height:19px}
+  .g1{background:#3b7fc4}.g2{background:#3f9a59}.g3{background:#e08a1e}.g4{background:#d0453a}.g5{background:#7b4bb3}
+  .wx-day{
+    flex:0 0 62px;scroll-snap-align:start;text-align:center;border:1px solid var(--line);border-radius:10px;padding:6px 2px;background:#fff;
+    font-size:12px;color:var(--ink-soft);position:relative;white-space:nowrap;
+  }
+  .wx-day .e{font-size:22px;display:block;margin:2px 0}
+  .wx-day .hi{font-weight:800;font-size:14px}
+  .wx-day .lo{font-weight:700;font-size:13px}
+  .wx-day .rp{display:block;font-size:11px;color:#4b7aa8}
+  .wx-day.trip{border-color:var(--shu);background:#fdf3ef}
+  .wx-day.trip::before{
+    content:"여행";position:absolute;top:-9px;left:50%;transform:translateX(-50%);
+    background:var(--shu);color:#fff;font-size:10px;padding:0 6px;border-radius:999px;font-weight:700;white-space:nowrap;line-height:16px;
+  }
+
+  /* ═════════════ 애니메이션 ═════════════ */
+
+  /* 청해파 물결이 천천히 흘러가요 */
+  .hero{animation:waves 14s linear infinite}
+  @keyframes waves{to{background-position:64px 0,64px 0,64px 0,64px 0,64px 0}}
+
+  /* 해가 떠오르고 은은하게 빛나요 */
+  .sun{animation:rise 1.6s cubic-bezier(.2,.9,.2,1) both, glow 4s 1.6s ease-in-out infinite}
+  @keyframes rise{from{transform:translateY(90px) scale(.6);opacity:0}to{transform:none;opacity:1}}
+  @keyframes glow{
+    0%,100%{box-shadow:0 0 0 8px rgba(255,255,255,.08),0 0 0 16px rgba(255,255,255,.04),0 0 30px 4px rgba(200,69,47,.35)}
+    50%{box-shadow:0 0 0 12px rgba(255,255,255,.1),0 0 0 26px rgba(255,255,255,.05),0 0 60px 14px rgba(200,69,47,.55)}
+  }
+
+  /* 제목 글자가 차례로 올라와요 */
+  .hero .kicker,.hero h1,.hero .date,.hero .msg,.hero .dday{animation:up 1s cubic-bezier(.2,.8,.2,1) both}
+  .hero .kicker{animation-delay:.6s}
+  .hero h1{animation-delay:.8s}
+  .hero .date{animation-delay:1.05s}
+  .hero .dday{animation-delay:1.25s}
+  .hero .msg{animation-delay:1.45s}
+  @keyframes up{from{opacity:0;transform:translateY(22px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+  .hero .kicker{animation-name:up, spread}
+  @keyframes spread{from{letter-spacing:1.4em}to{letter-spacing:.5em}}
+
+  /* D-day 배지 */
+  .dday{
+    display:inline-flex;align-items:center;gap:8px;margin-top:14px;
+    background:var(--shu);color:#fff;font-weight:800;font-size:16px;
+    padding:6px 16px;border-radius:999px;box-shadow:0 6px 20px -6px rgba(0,0,0,.45);
+  }
+  .dday .num{display:inline-block;min-width:2ch;font-variant-numeric:tabular-nums}
+  .dday .bell{display:inline-block;transform-origin:50% 10%;animation:ring 2.4s 2.2s ease-in-out infinite}
+  @keyframes ring{0%,60%,100%{transform:rotate(0)}65%{transform:rotate(18deg)}72%{transform:rotate(-14deg)}79%{transform:rotate(9deg)}86%{transform:rotate(-5deg)}}
+
+  /* 매화 장식이 살랑살랑 */
+  .ume{animation:bob 6s ease-in-out infinite}
+  .ume.b{animation-duration:7.5s;animation-delay:-2s}
+  .ume.c{animation-duration:5.5s;animation-delay:-4s}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(25deg)}}
+
+  /* 흩날리는 꽃잎 */
+  .petals{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
+  .petal{position:absolute;top:-40px;will-change:transform;animation:fall linear infinite}
+  .petal i{
+    display:block;width:var(--s,13px);height:calc(var(--s,13px)*.8);
+    background:linear-gradient(135deg,#fbe3e8,#f0a9b8);
+    border-radius:150% 0 150% 0;opacity:.85;
+    animation:sway ease-in-out infinite alternate;
+    animation-duration:inherit;
+  }
+  @keyframes fall{to{transform:translate3d(var(--dx,-60px),110vh,0)}}
+  @keyframes sway{
+    0%{transform:translateX(0) rotate(0) rotateY(0)}
+    50%{transform:translateX(26px) rotate(140deg) rotateY(60deg)}
+    100%{transform:translateX(-18px) rotate(300deg) rotateY(0)}
+  }
+
+  /* 스크롤하면 하나씩 나타나요 */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .sec-title.reveal::after{transform:scaleX(0);transform-origin:left;transition:transform 1.1s .25s ease}
+  .sec-title.reveal.in::after{transform:scaleX(1)}
+
+  /* 비행기가 날아가요 */
+  @keyframes fly{
+    0%{left:-4px;opacity:0;transform:translateY(0)}
+    12%{opacity:1}
+    50%{transform:translateY(-4px)}
+    85%{opacity:1}
+    100%{left:calc(100% - 12px);opacity:0;transform:translateY(0)}
+  }
+  @keyframes trail{0%{width:0;opacity:.9}85%{opacity:.9}100%{width:100%;opacity:0}}
+
+  /* 카드 손 올리면 살짝 떠올라요 */
+  .card,.stop .what,.tab{transition:transform .25s ease, box-shadow .25s ease, background .2s, color .2s, border-color .2s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 16px 30px -18px rgba(80,60,30,.45)}
+  .stop .what:hover{transform:translateX(4px);border-color:var(--shu-soft)}
+  .tab:hover{transform:translateY(-2px)}
+  .tab[aria-selected="true"]{box-shadow:0 8px 18px -8px rgba(200,69,47,.7)}
+
+  /* 일차를 바꾸면: 도장 쾅! → 선이 그려지고 → 일정이 차례로 */
+  .day-panel.active .hanko{animation:stamp .6s cubic-bezier(.3,1.5,.5,1) both}
+  @keyframes stamp{
+    0%{transform:scale(2.4) rotate(-22deg);opacity:0}
+    60%{transform:scale(.92) rotate(-4deg);opacity:1}
+    100%{transform:scale(1) rotate(-6deg)}
+  }
+  .day-panel.active .day-head h2,.day-panel.active .day-head p{animation:up .7s .15s both}
+  .day-panel.active .timeline::before{animation:draw 1.2s .2s cubic-bezier(.4,0,.2,1) both;transform-origin:top}
+  @keyframes draw{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+  .day-panel.active .stop{animation:slide .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.3s + var(--i,0) * .11s)}
+  @keyframes slide{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+  .day-panel.active .stop .dot{animation:pop .5s cubic-bezier(.3,1.8,.5,1) both;animation-delay:calc(.35s + var(--i,0) * .11s)}
+  @keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+  .stop.key .dot{box-shadow:0 0 0 0 rgba(200,69,47,.5);animation:pop .5s both, ping 2.2s 1.5s infinite !important}
+  @keyframes ping{0%{box-shadow:0 0 0 0 rgba(200,69,47,.5)}80%,100%{box-shadow:0 0 0 10px rgba(200,69,47,0)}}
+
+  /* 안내 번호 동그라미가 톡톡 */
+  .note.reveal.in .n{animation:pop .5s cubic-bezier(.3,1.8,.5,1) both}
+
+  /* 체크리스트: 누르면 체크돼요 */
+  .checklist li{cursor:pointer;transition:color .2s}
+  .checklist li::after{
+    content:"";position:absolute;left:5px;top:10px;width:6px;height:11px;
+    border:solid var(--shu);border-width:0 3px 3px 0;transform:rotate(45deg) scale(0);
+    transition:transform .3s cubic-bezier(.3,1.8,.5,1);
+  }
+  .checklist li.done::after{transform:rotate(45deg) scale(1)}
+  .checklist li.done{color:var(--ink-soft);text-decoration:line-through;text-decoration-color:var(--shu-soft)}
+
+  /* 마지막 인사 글자가 물결처럼 */
+  footer .jp span{display:inline-block;animation:wave 2.4s ease-in-out infinite}
+  @keyframes wave{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-8px)}}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+    .reveal{opacity:1;transform:none}
+    .petals{display:none}
+    .hg-slide img{transform:none}
+  }
+
+  @media print{
+    .petals,.dday{display:none}
+    .reveal{opacity:1 !important;transform:none !important}
+    .tabs{display:none}
+    .day-panel{display:block !important;page-break-inside:avoid;margin-bottom:20px}
+    .hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    body{font-size:14px}
+  }
+</style>
+</head>
+<body>
+
+<!-- 매화 SVG 심볼 -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="plum" viewBox="0 0 100 100">
+      <g fill="#f3c6cf">
+        <circle cx="50" cy="24" r="19"/>
+        <circle cx="74.7" cy="42" r="19"/>
+        <circle cx="65.3" cy="71" r="19"/>
+        <circle cx="34.7" cy="71" r="19"/>
+        <circle cx="25.3" cy="42" r="19"/>
+      </g>
+      <circle cx="50" cy="50" r="11" fill="#e48a9c"/>
+      <g fill="#c8452f">
+        <circle cx="50" cy="38" r="2.6"/><circle cx="61" cy="46" r="2.6"/>
+        <circle cx="57" cy="59" r="2.6"/><circle cx="43" cy="59" r="2.6"/>
+        <circle cx="39" cy="46" r="2.6"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="hero">
+  <svg class="ume a"><use href="#plum"/></svg>
+  <svg class="ume b"><use href="#plum"/></svg>
+  <svg class="ume c"><use href="#plum"/></svg>
+
+  <div class="sun">日本</div>
+  <div class="kicker">家族旅行</div>
+  <h1>우리 가족<br>후쿠오카 여행</h1>
+  <div class="date">2027. 1. 17 (일) – 1. 20 (수) · 3박 4일</div><br>
+  <div class="dday" id="dday"><span class="bell">🔔</span><span id="ddayText">출발까지 D-<span class="num">0</span></span></div>
+  <p class="msg">어머니, 아버지 함께 가요 🌸 천천히, 맛있게, 즐겁게!</p>
+</header>
+
+<main>
+
+  <!-- 항공 -->
+  <div class="sec-title">항공편</div>
+  <div class="grid2">
+    <div class="card ticket">
+      <span class="tag go">가는 날</span>
+      <div class="day">1월 17일 (일) · 에어부산 BX505</div>
+      <div class="route">
+        <div><div class="t">10:00</div><div class="c">부산 김해</div></div>
+        <div class="arrow"></div>
+        <div><div class="t">10:55</div><div class="c">후쿠오카</div></div>
+      </div>
+      <div class="meta">비행 55분 · 위탁 수하물 1인 15kg</div>
+      <div class="side">탑승권<br><b>PUS</b>↓<br><b>FUK</b></div>
+    </div>
+    <div class="card ticket">
+      <span class="tag back">오는 날</span>
+      <div class="day">1월 20일 (수) · 에어부산 BX502</div>
+      <div class="route">
+        <div><div class="t">09:25</div><div class="c">후쿠오카</div></div>
+        <div class="arrow"></div>
+        <div><div class="t">10:25</div><div class="c">부산 김해</div></div>
+      </div>
+      <div class="meta">비행 1시간 · 위탁 수하물 1인 15kg</div>
+      <div class="side">탑승권<br><b>FUK</b>↓<br><b>PUS</b></div>
+    </div>
+  </div>
+
+  <!-- 여행 도우미 -->
+  <div class="sec-title">여행 도우미</div>
+  <div class="tools">
+
+    <!-- 엔화 계산기 -->
+    <div class="card tool fx">
+      <div class="tool-head">
+        <div class="tool-title"><span class="tool-ico">💴</span><span>엔화 계산기<small class="t-sub nh">NH농협은행 기준</small></span></div>
+        <span class="t-badge">100엔 = <b id="rate100">–</b>원</span>
+      </div>
+      <div class="fx-mode" id="fxMode" role="tablist">
+        <button type="button" data-m="buy" class="on">현찰 살 때</button>
+        <button type="button" data-m="base">매매기준율</button>
+        <button type="button" data-m="sell">현찰 팔 때</button>
+      </div>
+      <div class="fx-io">
+        <label class="fx-row">
+          <span class="cur"><b>¥</b>엔</span>
+          <input id="jpyIn" inputmode="numeric" autocomplete="off" value="1,000" aria-label="엔화 금액">
+        </label>
+        <div class="fx-mid" aria-hidden="true">⇄</div>
+        <label class="fx-row krw">
+          <span class="cur"><b>₩</b>원</span>
+          <input id="krwIn" inputmode="numeric" autocomplete="off" aria-label="원화 금액">
+        </label>
+      </div>
+      <div class="t-sub2">자주 쓰는 금액<button type="button" class="fx-reset" id="fxReset">↺ 초기화</button></div>
+      <div class="tiles fx-tiles" id="fxChips">
+        <button data-y="100"><b>100엔</b><span></span></button>
+        <button data-y="500"><b>500엔</b><span></span></button>
+        <button data-y="1000"><b>1,000엔</b><span></span></button>
+        <button data-y="3000"><b>3,000엔</b><span></span></button>
+        <button data-y="5000"><b>5,000엔</b><span></span></button>
+        <button data-y="10000"><b>10,000엔</b><span></span></button>
+      </div>
+    </div>
+
+    <!-- 후쿠오카 날씨 -->
+    <div class="card tool wx">
+      <div class="tool-head">
+        <div class="tool-title"><span class="tool-ico">⛅</span><span>후쿠오카 날씨<small class="t-sub" id="wxSrc">일본 기상청</small></span></div>
+        <a class="t-badge link" href="https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=400000" target="_blank" rel="noopener">자세히 ›</a>
+      </div>
+      <div class="wx-now">
+        <div class="wx-emoji" id="wxEmoji">🌤️</div>
+        <div>
+          <div class="wx-temp"><span id="wxTemp">--</span><small>℃</small></div>
+          <div class="wx-desc" id="wxDesc"></div>
+        </div>
+      </div>
+      <div class="wx-meta" id="wxMeta"></div>
+
+      <div class="t-sub2">시간대별</div>
+      <div class="wx-hours" id="wxHours"></div>
+
+      <div class="wx-2day" id="wx2day"></div>
+
+      <div class="t-sub2">공기 · 생활 정보</div>
+      <div class="tiles wx-tiles" id="wxAir"></div>
+
+      <div class="t-sub2">주간 예보</div>
+      <div class="wx-days" id="wxDays"></div>
+    </div>
+
+  </div>
+
+  <!-- 숙소 -->
+  <div class="sec-title">숙소</div>
+  <div class="card hotel-card">
+    <div class="hc-head">
+      <h3>니시테츠 인 후쿠오카</h3>
+      <span class="hc-room">프리미엄 트윈룸</span>
+    </div>
+    <div class="hg-frame" id="hg">
+      <div class="hg-track">
+        <div class="hg-slide on"><img src="https://storage.googleapis.com/studio-design-asset-files/projects/EjOQwvJdaJ/s-7279x5459_v-frms_webp_0cbaf26c-561c-4a6e-829a-e83f8156d3f7_small.webp" alt="프리미엄 트윈룸 객실 전경" draggable="false"></div>
+        <div class="hg-slide"><img src="https://storage.googleapis.com/studio-design-asset-files/projects/EjOQwvJdaJ/s-6871x5153_v-frms_webp_0bf66782-e978-4904-b97e-2a6945bd23cb_small.webp" alt="프리미엄 트윈룸 창가 소파" draggable="false"></div>
+        <div class="hg-slide"><img src="https://storage.googleapis.com/studio-design-asset-files/projects/EjOQwvJdaJ/s-1200x900_v-fms_webp_9d12a3a5-1b5b-43e9-8534-e4d2051a818b_small.webp" alt="프리미엄 트윈룸 침대" draggable="false"></div>
+      </div>
+      <div class="hg-count"><span id="hgNow">1</span> / 3</div>
+      <div class="hg-badge"><span>プレミアム</span>ツイン</div>
+      <button class="hg-nav prev" aria-label="이전 사진">‹</button>
+      <button class="hg-nav next" aria-label="다음 사진">›</button>
+      <div class="hg-hint">👆 옆으로 밀어서 넘겨 보세요</div>
+      <div class="hg-fallback">
+        <b>사진을 불러오지 못했어요</b>
+        <span>미리보기 화면에서는 바깥 사진이 막혀 있어요.<br>휴대폰·PC 브라우저로 열면 보여요.</span>
+        <a href="https://inn-fukuoka.nnr-h.com/room/" target="_blank" rel="noopener">호텔 홈페이지에서 사진 보기 ›</a>
+      </div>
+      <div class="hg-bar"><button aria-label="1번 사진"><i></i></button><button aria-label="2번 사진"><i></i></button><button aria-label="3번 사진"><i></i></button></div>
+    </div>
+      <div class="addr">
+        <div class="addr-label">주소</div>
+        <div class="addr-text" id="addrText" tabindex="0"><span>西鉄イン福岡</span> <span>福岡県福岡市中央区</span><span>天神1-16-1</span></div>
+        <div class="addr-btns">
+          <button type="button" id="copyAddr">📋 주소 복사</button>
+          <a id="mapLink" target="_blank" rel="noopener">📍 구글지도 열기</a>
+        </div>
+      </div>
+  </div>
+
+  <!-- 일정 -->
+  <div class="sec-title">여행 일정</div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-day="1">1일차<small>1/17 일</small></button>
+    <button class="tab" role="tab" aria-selected="false" data-day="2">2일차<small>1/18 월</small></button>
+    <button class="tab" role="tab" aria-selected="false" data-day="3">3일차<small>1/19 화</small></button>
+    <button class="tab" role="tab" aria-selected="false" data-day="4">4일차<small>1/20 수</small></button>
+  </div>
+
+  <!-- 1일차 -->
+  <section class="day-panel active" id="day1">
+    <div class="day-head">
+      <div class="hanko"><span>壱</span>日目</div>
+      <div><h2>도착 · 하카타 시내 구경</h2><p>짐 맡기고 가볍게 걸어서 다니는 날</p></div>
+    </div>
+    <ol class="timeline">
+      <li class="stop key"><div class="time">10:55</div><div class="dot"></div>
+        <div class="what"><b>후쿠오카공항 도착 ✈</b><span>입국 심사 후 택시로 호텔까지 약 20분</span></div></li>
+      <li class="stop"><div class="time">12:15</div><div class="dot"></div>
+        <div class="what"><b>호텔에 짐 맡기기</b><span>체크인 전이라도 프런트에서 보관해 줘요</span></div></li>
+      <li class="stop"><div class="time">12:30</div><div class="dot"></div>
+        <div class="what"><b>점심 · 하카타 돈코츠 라멘 🍜</b><span>뽀얀 돼지뼈 국물 라멘, 호텔 근처에서</span></div></li>
+      <li class="stop"><div class="time">14:00</div><div class="dot"></div>
+        <div class="what"><b>구시다 신사 ⛩</b><span>하카타를 지켜온 오래된 신사</span></div></li>
+      <li class="stop"><div class="time">14:30</div><div class="dot"></div>
+        <div class="what"><b>캐널시티 하카타</b><span>운하가 흐르는 큰 쇼핑몰 · 분수쇼 구경</span></div></li>
+      <li class="stop"><div class="time">17:00</div><div class="dot"></div>
+        <div class="what"><b>호텔 체크인 · 휴식</b><span>아침 일찍 나온 날이니 한숨 쉬어가요</span>
+          <span class="tip">무리하지 않기</span></div></li>
+      <li class="stop key"><div class="time">18:30</div><div class="dot"></div>
+        <div class="what"><b>저녁 · 모츠나베 또는 미즈타키 🍲</b><span>후쿠오카 명물 전골, 따뜻하게 한 냄비</span></div></li>
+    </ol>
+  </section>
+
+  <!-- 2일차 -->
+  <section class="day-panel" id="day2">
+    <div class="day-head">
+      <div class="hanko"><span>弐</span>日目</div>
+      <div><h2>온천 마을 유후인 나들이</h2><p>산 아래 아기자기한 온천 마을 당일치기</p></div>
+    </div>
+    <ol class="timeline">
+      <li class="stop key"><div class="time">08:55</div><div class="dot"></div>
+        <div class="what"><b>텐진 고속버스터미널 출발 🚌</b><span>유후인까지 약 2시간 · 편하게 앉아서 가요</span>
+          <span class="tip">버스 미리 예약</span></div></li>
+      <li class="stop"><div class="time">11:00</div><div class="dot"></div>
+        <div class="what"><b>유노츠보 거리</b><span>간식·기념품 가게가 늘어선 산책길 · 점심도 여기서</span></div></li>
+      <li class="stop"><div class="time">13:30</div><div class="dot"></div>
+        <div class="what"><b>긴린코 호수</b><span>겨울 아침엔 물안개가 피는 작은 호수</span></div></li>
+      <li class="stop"><div class="time">14:30</div><div class="dot"></div>
+        <div class="what"><b>족욕 또는 온천 ♨</b><span>따뜻한 온천물에 발 담그고 쉬어가기</span></div></li>
+      <li class="stop"><div class="time">16:00</div><div class="dot"></div>
+        <div class="what"><b>버스로 후쿠오카 복귀</b><span>버스에서 한숨 자며 돌아와요</span></div></li>
+      <li class="stop key"><div class="time">18:30</div><div class="dot"></div>
+        <div class="what"><b>저녁 · 나카스 강변 포장마차 🏮</b><span>호텔 바로 앞 강가에 불 밝힌 야타이</span></div></li>
+    </ol>
+  </section>
+
+  <!-- 3일차 -->
+  <section class="day-panel" id="day3">
+    <div class="day-head">
+      <div class="hanko"><span>参</span>日目</div>
+      <div><h2>다자이후 참배 · 바닷가 시내</h2><p>학문의 신 신사에서 소원 빌고, 바다 보며 마무리</p></div>
+    </div>
+    <ol class="timeline">
+      <li class="stop key"><div class="time">09:00</div><div class="dot"></div>
+        <div class="what"><b>니시테츠 전철로 다자이후 🚃</b><span>텐진역에서 약 45분</span></div></li>
+      <li class="stop"><div class="time">10:00</div><div class="dot"></div>
+        <div class="what"><b>다자이후 텐만구 ⛩</b><span>매화로 유명한 신사 · 참배길 매화떡(우메가에모치) 꼭 맛보기</span></div></li>
+      <li class="stop"><div class="time">12:30</div><div class="dot"></div>
+        <div class="what"><b>점심 후 시내로</b><span>다자이후에서 점심 먹고 전철로 돌아와요</span></div></li>
+      <li class="stop"><div class="time">14:30</div><div class="dot"></div>
+        <div class="what"><b>BOSS E・ZO 후쿠오카</b><span>빛과 영상으로 꾸민 체험 전시 · 아이들이 좋아해요</span></div></li>
+      <li class="stop"><div class="time">16:30</div><div class="dot"></div>
+        <div class="what"><b>후쿠오카 타워 · 모모치 해변 🌅</b><span>전망대에서 바다와 노을 감상</span></div></li>
+      <li class="stop key"><div class="time">18:30</div><div class="dot"></div>
+        <div class="what"><b>텐진 지하상가 · 마지막 쇼핑</b><span>저녁 먹고 선물 사고, 일찍 짐 정리</span>
+          <span class="tip">내일 아침 일찍 출발</span></div></li>
+    </ol>
+  </section>
+
+  <!-- 4일차 -->
+  <section class="day-panel" id="day4">
+    <div class="day-head">
+      <div class="hanko"><span>四</span>日目</div>
+      <div><h2>집으로 출발</h2><p>아침 일찍 서둘러요 · 아침밥은 공항에서</p></div>
+    </div>
+    <ol class="timeline">
+      <li class="stop key"><div class="time">06:40</div><div class="dot"></div>
+        <div class="what"><b>호텔 체크아웃</b><span>숙박비는 미리 냈으니 열쇠만 반납</span></div></li>
+      <li class="stop"><div class="time">06:50</div><div class="dot"></div>
+        <div class="what"><b>택시로 공항 국제선 🚕</b><span>약 20분 · 짐이 있으니 택시가 편해요</span></div></li>
+      <li class="stop"><div class="time">09:25</div><div class="dot"></div>
+        <div class="what"><b>후쿠오카 출발 ✈</b><span>에어부산 BX502</span></div></li>
+      <li class="stop key"><div class="time">10:25</div><div class="dot"></div>
+        <div class="what"><b>부산 도착 🏠</b><span>수고 많으셨어요!</span></div></li>
+    </ol>
+  </section>
+
+  <div class="sec-title">준비물</div>
+  <div class="card">
+    <ul class="checklist">
+      <li>여권 (유효기간 확인)</li>
+      <li>엔화 현금 조금</li>
+      <li>두꺼운 외투·목도리</li>
+      <li>편한 운동화</li>
+      <li>상비약·평소 드시는 약</li>
+      <li>휴대폰 충전기</li>
+      <li>110V 돼지코 어댑터</li>
+      <li>작은 가방 (온천·산책용)</li>
+    </ul>
+  </div>
+
+  <footer>
+    <span class="jp"><span>良</span><span>い</span><span>旅</span><span>を</span></span>
+    즐거운 여행 되세요 · 우리 가족 후쿠오카 2027
+  </footer>
+</main>
+
+<div class="petals" id="petals" aria-hidden="true"></div>
+
+<script>
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ── 일차 탭 ── */
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('.day-panel');
+  panels.forEach(p => p.querySelectorAll('.stop').forEach((s, i) => s.style.setProperty('--i', i)));
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.setAttribute('aria-selected', 'false'));
+      panels.forEach(p => p.classList.remove('active'));
+      tab.setAttribute('aria-selected', 'true');
+      const panel = document.getElementById('day' + tab.dataset.day);
+      void panel.offsetWidth;            // 애니메이션 다시 시작
+      panel.classList.add('active');
+    });
+  });
+
+  /* ── D-day (한국 시간 기준) ── */
+  (function(){
+    const target = new Date('2027-01-17T10:00:00+09:00');
+    const end = new Date('2027-01-20T10:25:00+09:00');
+    const now = new Date();
+    const box = document.getElementById('ddayText');
+    if (now >= end) { box.textContent = '다녀왔어요! 추억 가득 🌸'; return; }
+    if (now >= target) { box.textContent = '지금 여행 중이에요 ✈'; return; }
+    // 달력 날짜 기준(한국 시간)으로 남은 날 계산
+    const kstDay = d => Math.floor((d.getTime() + 9 * 3600000) / 86400000);
+    const days = kstDay(target) - kstDay(now);
+    const num = box.querySelector('.num');
+    if (reduce) { num.textContent = days; return; }
+    let cur = days + 40;                 // 숫자가 쭉 내려오며 카운트다운
+    const step = () => {
+      num.textContent = cur;
+      if (cur > days) { cur--; setTimeout(step, 18 + (40 - (cur - days)) * 1.2); }
+    };
+    setTimeout(step, 1300);
+  })();
+
+  /* ── 스크롤 등장 효과 ── */
+  const targets = document.querySelectorAll('.sec-title, .card, .note');
+  targets.forEach(el => el.classList.add('reveal'));
+  document.querySelectorAll('.notes .note').forEach((n, i) => n.style.transitionDelay = (i * 0.12) + 's');
+  if ('IntersectionObserver' in window && !reduce) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    targets.forEach(el => io.observe(el));
+  } else {
+    targets.forEach(el => el.classList.add('in'));
+  }
+
+  /* ── 준비물 체크 ── */
+  document.querySelectorAll('.checklist li').forEach(li =>
+    li.addEventListener('click', () => li.classList.toggle('done')));
+
+  /* ── 마지막 인사 글자 물결 ── */
+  document.querySelectorAll('footer .jp span').forEach((s, i) => s.style.animationDelay = (i * 0.15) + 's');
+
+  /* ── 흩날리는 꽃잎 ── */
+  if (!reduce) {
+    const box = document.getElementById('petals');
+    const count = window.innerWidth < 600 ? 14 : 22;
+    for (let k = 0; k < count; k++) {
+      const p = document.createElement('div');
+      p.className = 'petal';
+      const dur = 9 + Math.random() * 9;
+      p.style.left = (Math.random() * 105 - 5) + 'vw';
+      p.style.animationDuration = dur + 's';
+      p.style.animationDelay = (-Math.random() * dur) + 's';
+      p.style.setProperty('--dx', (Math.random() * 160 - 100) + 'px');
+      p.style.setProperty('--s', (9 + Math.random() * 9) + 'px');
+      p.style.opacity = (0.45 + Math.random() * 0.5).toFixed(2);
+      const i = document.createElement('i');
+      i.style.animationDuration = (2.5 + Math.random() * 3) + 's';
+      p.appendChild(i);
+      box.appendChild(p);
+    }
+  }
+  /* ── 숙소 사진: 터치·스와이프·자동 넘김 ── */
+  (function(){
+    const frame=document.getElementById('hg'); if(!frame) return;
+    const track=frame.querySelector('.hg-track');
+    const slides=[...frame.querySelectorAll('.hg-slide')];
+    const bars=[...frame.querySelectorAll('.hg-bar button')];
+    const nowEl=document.getElementById('hgNow');
+    const DUR=5000; let idx=0, timer=null, resumeT=null;
+    frame.style.setProperty('--dur', DUR/1000+'s');
+    function go(n, user){
+      idx=(n+slides.length)%slides.length;
+      track.style.transform=`translateX(${-idx*100}%)`;
+      slides.forEach((s,i)=>{ s.classList.remove('on'); if(i===idx){ void s.offsetWidth; s.classList.add('on'); } });
+      bars.forEach((b,i)=>{ b.classList.toggle('done', i<idx); b.classList.remove('on'); });
+      void bars[idx].offsetWidth; bars[idx].classList.add('on');
+      nowEl.textContent=idx+1;
+      if(user) pause(); else schedule();
+    }
+    function schedule(){ clearTimeout(timer); if(!reduce) timer=setTimeout(()=>go(idx+1), DUR); }
+    function pause(){ // 손으로 넘기면 잠깐 멈췄다가 8초 뒤 다시 자동
+      clearTimeout(timer); clearTimeout(resumeT); frame.classList.add('paused');
+      resumeT=setTimeout(()=>{ frame.classList.remove('paused'); go(idx+1); }, 8000);
+    }
+    frame.querySelector('.prev').addEventListener('click',e=>{e.stopPropagation(); go(idx-1,true);});
+    frame.querySelector('.next').addEventListener('click',e=>{e.stopPropagation(); go(idx+1,true);});
+    bars.forEach((b,i)=>b.addEventListener('click',e=>{e.stopPropagation(); go(i,true);}));
+
+    // 스와이프(손가락·마우스 드래그) + 탭(왼쪽 절반=이전, 오른쪽 절반=다음)
+    let x0=null, y0=0, dx=0, w=1, moved=false;
+    frame.addEventListener('pointerdown',e=>{
+      if(e.target.closest('button')) return;
+      x0=e.clientX; y0=e.clientY; dx=0; moved=false; w=frame.clientWidth;
+      track.classList.add('dragging'); frame.setPointerCapture(e.pointerId);
+    });
+    frame.addEventListener('pointermove',e=>{
+      if(x0===null) return;
+      dx=e.clientX-x0;
+      if(Math.abs(dx)>6) moved=true;
+      if(Math.abs(e.clientY-y0)>Math.abs(dx) && !moved) return;
+      track.style.transform=`translateX(calc(${-idx*100}% + ${dx}px))`;
+    });
+    const end=e=>{
+      if(x0===null) return;
+      track.classList.remove('dragging');
+      if(moved && Math.abs(dx)>w*0.15) go(idx+(dx<0?1:-1), true);
+      else if(!moved){ const r=frame.getBoundingClientRect(); go(idx+((e.clientX-r.left)<r.width/2?-1:1), true); }
+      else go(idx, true);
+      x0=null;
+    };
+    frame.addEventListener('pointerup',end);
+    frame.addEventListener('pointercancel',()=>{ if(x0!==null){ track.classList.remove('dragging'); go(idx,true); x0=null; } });
+    document.addEventListener('keydown',e=>{ if(e.key==='ArrowLeft') go(idx-1,true); if(e.key==='ArrowRight') go(idx+1,true); });
+
+    // 사진을 못 불러오면 안내 화면으로 바꾸기
+    let broken=0;
+    slides.forEach(sl=>{
+      const img=sl.querySelector('img');
+      const fail=()=>{ if(sl.classList.contains('broken')) return; sl.classList.add('broken'); broken++;
+        if(broken===slides.length) frame.classList.add('all-broken'); };
+      img.addEventListener('error',fail);
+      if(img.complete && img.naturalWidth===0 && img.src) fail();
+    });
+    go(0);
+  })();
+
+  /* ── 주소 복사 + 구글지도 ── */
+  (function(){
+    const t=document.getElementById('addrText'); if(!t) return;
+    const addr=t.textContent.replace(/\s+/g,' ').trim();
+    document.getElementById('mapLink').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(addr);
+    const toast=document.createElement('div'); toast.className='toast'; document.body.appendChild(toast);
+    const say=m=>{ toast.textContent=m; toast.classList.add('show'); clearTimeout(say.t); say.t=setTimeout(()=>toast.classList.remove('show'),1800); };
+    async function copy(){
+      try{ await navigator.clipboard.writeText(addr); }
+      catch(_){ // 예전 브라우저용
+        const ta=document.createElement('textarea'); ta.value=addr; ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} ta.remove();
+      }
+      t.classList.add('copied'); setTimeout(()=>t.classList.remove('copied'),1200);
+      say('주소 복사 완료! 📍');
+    }
+    t.addEventListener('click',copy);
+    document.getElementById('copyAddr').addEventListener('click',copy);
+  })();
+  /* ── 엔화 계산기 (NH농협은행 기준) ──
+     농협은행 고시(2026/12/05 01:23, 19회차): 매매기준율 820.82 / 현찰 살 때 835.18 / 현찰 팔 때 806.46 (100엔, 스프레드 1.75%)
+     인터넷이 되면 실시간 원/엔 시세(1분마다)를 매매기준율로 쓰고, 농협 현찰 스프레드(±1.75%)를 그대로 적용해요 */
+  (function(){
+    const NH={base:820.82, buySpread:0.0175, sellSpread:0.0175};
+    let baseNow=NH.base;                         // 100엔당 매매기준율
+    let mode='buy', last='jpy';
+    const jpy=document.getElementById('jpyIn'), krw=document.getElementById('krwIn');
+    const r100=document.getElementById('rate100');
+    const num=v=>Number(String(v).replace(/[^0-9.]/g,''))||0;
+    const fmt=n=>Math.round(n).toLocaleString('ko-KR');
+    const chips=[...document.querySelectorAll('#fxChips button')];
+    const modes=[...document.querySelectorAll('#fxMode button')];
+    const per100=()=> mode==='buy' ? baseNow*(1+NH.buySpread) : mode==='sell' ? baseNow*(1-NH.sellSpread) : baseNow;
+    const rate=()=>per100()/100;                 // 1엔당 원
+    function fromJpy(){ last='jpy'; const y=num(jpy.value); krw.value=y?fmt(y*rate()):''; }
+    function fromKrw(){ last='krw'; const w=num(krw.value); jpy.value=w?fmt(w/rate()):''; }
+    const tidy=el=>{ const n=num(el.value); el.value=n?fmt(n):''; };
+    const bump=el=>{ el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); };
+    jpy.addEventListener('input',()=>{ tidy(jpy); fromJpy(); });
+    krw.addEventListener('input',()=>{ tidy(krw); fromKrw(); });
+    [jpy,krw].forEach(el=>el.addEventListener('focus',()=>el.select()));
+    chips.forEach(c=>c.addEventListener('click',()=>{   // 누를 때마다 더하기
+      jpy.value=fmt(num(jpy.value)+(+c.dataset.y)); fromJpy();
+      c.classList.remove('tap'); void c.offsetWidth; c.classList.add('tap');
+      bump(jpy); bump(krw);
+    }));
+    document.getElementById('fxReset').addEventListener('click',()=>{ jpy.value=''; krw.value=''; last='jpy'; jpy.focus(); });
+    modes.forEach(m=>m.addEventListener('click',()=>{
+      mode=m.dataset.m; modes.forEach(x=>x.classList.toggle('on',x===m)); show(); bump(r100); bump(krw);
+    }));
+    function show(){
+      r100.textContent=per100().toLocaleString('ko-KR',{minimumFractionDigits:2,maximumFractionDigits:2});
+      chips.forEach(c=>c.querySelector('span').textContent=fmt(+c.dataset.y*rate())+'원');
+      if(last==='jpy') fromJpy(); else fromKrw();
+    }
+    show();
+    // 실시간 시세: ① manana.kr(야후 파이낸스 JPYKRW 실시간) ② fxratesapi(분 단위) ③ CoinGecko ④ ExchangeRate-API
+    const SOURCES=[
+      ['https://api.manana.kr/exchange/rate/KRW/JPY.json', d=>Array.isArray(d)&&d[0]&&d[0].rate],
+      ['https://api.fxratesapi.com/latest?base=JPY&currencies=KRW', d=>d&&d.rates&&d.rates.KRW],
+      ['https://api.coingecko.com/api/v3/exchange_rates', d=>d&&d.rates&&d.rates.krw&&d.rates.jpy&&d.rates.krw.value/d.rates.jpy.value],
+      ['https://open.er-api.com/v6/latest/JPY', d=>d&&d.rates&&d.rates.KRW]
+    ];
+    async function load(){
+      for(const [u,pick] of SOURCES){
+        try{
+          const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(),6000);
+          const d=await (await fetch(u,{signal:ctl.signal,cache:'no-store'})).json(); clearTimeout(t);
+          const k=+pick(d);
+          if(k>3 && k<20){                          // 원/엔 정상 범위일 때만 반영
+            const nb=k*100, changed=Math.abs(nb-baseNow)>0.005;
+            baseNow=nb; show(); if(changed) bump(r100); return;
+          }
+        }catch(e){}
+      }
+    }
+    load();
+    setInterval(load, 60*1000);                     // 열어 둔 동안 1분마다 갱신
+    document.addEventListener('visibilitychange',()=>{ if(!document.hidden) load(); });
+    window.addEventListener('online', load);
+  })();
+
+  /* ── 후쿠오카 날씨 ──
+     지금 기온·오늘/내일·주간: 일본 기상청(JMA) 공식 예보와 아메다스 실측
+     시간대별·미세먼지·자외선·일출몰: Open-Meteo (일본은 기상청 고해상도 모델 반영) */
+  (function(){
+    const $=id=>document.getElementById(id);
+    const TRIP=['2027-01-17','2027-01-18','2027-01-19','2027-01-20'];
+    const DOW=['일','월','화','수','목','금','토'];
+    const jstNow=()=>new Date(Date.now()+9*3600000).toISOString();          // 'YYYY-MM-DDTHH:..' (일본 시간)
+    const jstDate=(ms=Date.now())=>new Date(ms+9*3600000).toISOString().slice(0,10);
+    const ymd=t=>String(t).slice(0,10);
+    const n=v=>(v===''||v==null||isNaN(+v))?null:+v;
+    async function getJSON(u,ms=7000){
+      const c=new AbortController(); const t=setTimeout(()=>c.abort(),ms);
+      try{ const r=await fetch(u,{signal:c.signal,cache:'no-store'}); if(!r.ok) throw 0; return await r.json(); }
+      finally{ clearTimeout(t); }
+    }
+
+    // 기상청 날씨 코드 → 이모지·한국어
+    function jmaCode(code){
+      const c=+code, h=Math.floor(c/100), has=a=>a.includes(c);
+      if(h===1){ if(c===100) return ['☀️','맑음'];
+        if(has([104,105,115,116,117,160,170,181])) return ['🌨️','맑음, 한때 눈'];
+        if(has([101,110,111,130,131,132])) return ['🌤️','맑음, 가끔 구름'];
+        return ['🌦️','맑음, 한때 비']; }
+      if(h===2){ if(c===200) return ['☁️','흐림'];
+        if(has([201,210,211,223])) return ['⛅','흐리고 가끔 맑음'];
+        if(has([204,205,215,216,217,228,229,230,250,260,270,281])) return ['🌨️','흐리고 한때 눈'];
+        return ['🌧️','흐리고 한때 비']; }
+      if(h===3){ if(has([303,309,314,322,329,340,361,371])) return ['🌨️','비 또는 눈'];
+        if(has([301,311,320])) return ['🌦️','비, 가끔 맑음'];
+        if(c===308) return ['⛈️','강한 비'];
+        return ['🌧️','비']; }
+      if(h===4){ if(has([401,411,420])) return ['🌨️','눈, 가끔 맑음'];
+        if(has([403,409,413,414,422,423,425,426,427])) return ['🌨️','눈 또는 비'];
+        return ['❄️','눈']; }
+      return ['🌡️','날씨'];
+    }
+    const DICT={'晴れ':'맑음','くもり':'흐림','雨':'비','雪':'눈','みぞれ':'진눈깨비','雨か雪':'비 또는 눈','雪か雨':'눈 또는 비',
+      '時々':'때때로','一時':'한때','後':'후','のち':'후','から':'부터','所により':'곳에 따라','夜':'밤','夜遅く':'밤늦게',
+      '夜のはじめ頃':'초저녁','朝':'아침','朝晩':'아침저녁','明け方':'새벽','未明':'새벽','昼前':'오전','昼過ぎ':'오후','昼頃':'낮',
+      '夕方':'저녁','日中':'낮','雷を伴う':'천둥 동반','激しく':'강하게','降る':'내림','霧':'안개','強く':'강하게','では':'','で':''};
+    function translate(txt,code){
+      const out=[]; for(const tok of String(txt).split(/[\s　]+/).filter(Boolean)){
+        if(!(tok in DICT)) return jmaCode(code)[1];
+        if(DICT[tok]) out.push(DICT[tok]);
+      }
+      return out.join(' ').replace(/ 부터/g,'부터').replace(/ 곳에 따라/g,', 곳에 따라').replace(/ 후 /g,' → ') || jmaCode(code)[1];
+    }
+    // Open-Meteo(WMO) 코드 → 이모지
+    const WMO={0:'☀️',1:'🌤️',2:'⛅',3:'☁️',45:'🌫️',48:'🌫️',51:'🌦️',53:'🌦️',55:'🌧️',56:'🌧️',57:'🌧️',61:'🌧️',63:'🌧️',65:'🌧️',
+      66:'🌧️',67:'🌧️',71:'🌨️',73:'🌨️',75:'❄️',77:'🌨️',80:'🌦️',81:'🌧️',82:'⛈️',85:'🌨️',86:'❄️',95:'⛈️',96:'⛈️',99:'⛈️'};
+    const WMO_KO={0:'맑음',1:'대체로 맑음',2:'구름 조금',3:'흐림',45:'안개',48:'안개',51:'이슬비',53:'이슬비',55:'이슬비',
+      61:'약한 비',63:'비',65:'강한 비',71:'약한 눈',73:'눈',75:'많은 눈',80:'소나기',81:'소나기',82:'강한 소나기',95:'뇌우'};
+
+    const big=(lbl,emoji,desc,hi,lo,pop,tmr)=>`<div class="wx-big${tmr?' tmr':''}"><span class="lbl">${lbl}</span>`
+      +`<span class="e">${emoji}</span><b>${desc}</b>`
+      +`<span class="t"><em class="hi">${hi!=null?Math.round(hi)+'°':'–'}</em> / <em class="lo">${lo!=null?Math.round(lo)+'°':'–'}</em></span>`
+      +(pop!=null?`<span class="rp">☂ 비 올 확률 ${pop}%</span>`:'')+`</div>`;
+    const mini=(day,emoji,hi,lo,pop)=>{
+      const dt=new Date(day+'T00:00:00+09:00'), trip=TRIP.includes(day);
+      return `<div class="wx-day${trip?' trip':''}">${dt.getMonth()+1}/${dt.getDate()}(${DOW[dt.getDay()]})<span class="e">${emoji}</span>`
+        +`<span class="hi">${hi!=null?Math.round(hi)+'°':'–'}</span> <span class="lo">${lo!=null?Math.round(lo)+'°':'–'}</span>`
+        +(pop!=null?`<span class="rp">☂ ${pop}%</span>`:'')+`</div>`;
+    };
+    function setDays(html){
+      $('wxDays').innerHTML=html;
+      const ft=$('wxDays').querySelector('.trip');
+      if(ft) setTimeout(()=>$('wxDays').scrollTo({left:ft.offsetLeft-$('wxDays').offsetLeft-8,behavior:'smooth'}),1200);
+    }
+    let meta={};                                   // 지금 칸 아래 작은 정보들
+    const drawMeta=()=>{ $('wxMeta').innerHTML=['feel','hum','wind','rain'].filter(k=>meta[k]).map(k=>`<span>${meta[k]}</span>`).join(''); };
+
+    /* ① 기상청: 지금 기온(실측) · 오늘/내일 · 주간 */
+    const WX_SNAP={"lt":"2026-12-05T01:00:00+09:00","ob":{"temp":[14.8,0],"humidity":[87,0],"wind":[2.2,0],"precipitation1h":[0,0]},"fc":[{"timeSeries":[{"timeDefines":["2026-12-04T17:00:00+09:00","2026-12-05T00:00:00+09:00","2026-12-06T00:00:00+09:00"],"areas":[{"area":{"code":"400010"},"weatherCodes":["100","111","302"],"weathers":["晴れ","晴れ　昼過ぎ　から　くもり　所により　夕方　から　雨","雨　時々　くもり"]}]},{"timeDefines":["2026-12-04T18:00:00+09:00","2026-12-05T00:00:00+09:00","2026-12-05T06:00:00+09:00","2026-12-05T12:00:00+09:00","2026-12-05T18:00:00+09:00"],"areas":[{"area":{"code":"400010"},"pops":["0","10","10","20","40"]}]},{"timeDefines":["2026-12-05T00:00:00+09:00","2026-12-05T09:00:00+09:00"],"areas":[{"area":{"code":"82182"},"temps":["11","22"]}]}]},{"timeSeries":[{"timeDefines":["2026-12-05T00:00:00+09:00","2026-12-06T00:00:00+09:00","2026-12-07T00:00:00+09:00","2026-12-08T00:00:00+09:00","2026-12-09T00:00:00+09:00","2026-12-10T00:00:00+09:00","2026-12-11T00:00:00+09:00"],"areas":[{"area":{"code":"400000"},"weatherCodes":["111","302","302","202","202","200","200"],"pops":["","100","90","60","50","40","40"]}]},{"timeDefines":["2026-12-05T00:00:00+09:00","2026-12-06T00:00:00+09:00","2026-12-07T00:00:00+09:00","2026-12-08T00:00:00+09:00","2026-12-09T00:00:00+09:00","2026-12-10T00:00:00+09:00","2026-12-11T00:00:00+09:00"],"areas":[{"area":{"code":"82182"},"tempsMin":["","19","18","14","12","12","10"],"tempsMax":["","22","21","20","16","16","15"]}]}]}]};
+
+    function renderJMA(fc, ob, lt, live){
+      if(ob && ob.temp){
+        $('wxTemp').textContent=Math.round(ob.temp[0]);
+        meta.hum=ob.humidity?`습도 ${ob.humidity[0]}%`:meta.hum;
+        meta.wind=ob.wind?`바람 ${ob.wind[0]}m/s`:meta.wind;
+        meta.rain=(ob.precipitation1h && ob.precipitation1h[0]>0)?`1시간 비 ${ob.precipitation1h[0]}mm`:null;
+        drawMeta();
+      }
+      $('wxSrc').textContent = (live && lt) ? '일본 기상청 · '+lt.slice(11,16)+' 관측' : '일본 기상청';
+      const short=fc[0].timeSeries, week=fc[1].timeSeries;
+      const wA=short[0].areas.find(a=>a.area.code==='400010')||short[0].areas[0];
+      const pA=short[1].areas.find(a=>a.area.code==='400010')||short[1].areas[0];
+      const tA=short[2].areas.find(a=>a.area.code==='82182')||short[2].areas[0];
+      const wkW=week[0].areas[0];
+      const wkT=week[1].areas.find(a=>a.area.code==='82182')||week[1].areas[0];
+      const today=jstDate(), tomorrow=jstDate(Date.now()+86400000);
+      function day(d){
+        const i=short[0].timeDefines.findIndex(t=>ymd(t)===d);
+        let code=null, text=null;
+        if(i>=0){ code=wA.weatherCodes[i]; text=translate(wA.weathers[i],code); }
+        const wi=week[0].timeDefines.findIndex(t=>ymd(t)===d);
+        if(code==null && wi>=0){ code=wkW.weatherCodes[wi]; text=jmaCode(code)[1]; }
+        const pops=short[1].timeDefines.map((t,k)=>ymd(t)===d?n(pA.pops[k]):null).filter(v=>v!=null);
+        const pop=pops.length?Math.max(...pops):(wi>=0?n(wkW.pops[wi]):null);
+        const ti=week[1].timeDefines.findIndex(t=>ymd(t)===d);
+        let hi=ti>=0?n(wkT.tempsMax[ti]):null, lo=ti>=0?n(wkT.tempsMin[ti]):null;
+        short[2].timeDefines.forEach((t,k)=>{ if(ymd(t)!==d) return; const v=n(tA.temps[k]);
+          if(t.slice(11,13)==='09'){ if(hi==null) hi=v; } else { if(lo==null) lo=v; } });
+        return {code,text,pop,hi,lo};
+      }
+      const T=day(today), M=day(tomorrow);
+      if(T.code){ $('wxEmoji').textContent=jmaCode(T.code)[0]; $('wxDesc').textContent='오늘 '+T.text; }
+      $('wx2day').innerHTML=
+        big('오늘', T.code?jmaCode(T.code)[0]:'–', T.text||'–', T.hi, T.lo, T.pop, false)+
+        big('내일', M.code?jmaCode(M.code)[0]:'–', M.text||'–', M.hi, M.lo, M.pop, true);
+      setDays(week[0].timeDefines.map((t,i)=>{
+        const d=ymd(t); if(d<=tomorrow) return '';
+        const ti=week[1].timeDefines.findIndex(x=>ymd(x)===d);
+        return mini(d, jmaCode(wkW.weatherCodes[i])[0], ti>=0?n(wkT.tempsMax[ti]):null, ti>=0?n(wkT.tempsMin[ti]):null, n(wkW.pops[i]));
+      }).join(''));
+    }
+    async function liveJMA(){
+      const base='https://www.jma.go.jp/bosai/';
+      const [fc, lt]=await Promise.all([
+        getJSON(base+'forecast/data/forecast/400000.json'),
+        fetch(base+'amedas/data/latest_time.txt',{cache:'no-store'}).then(r=>r.text()).catch(()=>null)
+      ]);
+      let ob=null;
+      if(lt){ try{ ob=(await getJSON(base+'amedas/data/map/'+lt.trim().slice(0,19).replace(/[-T:]/g,'')+'.json'))['82182']; }catch(e){} }
+      renderJMA(fc, ob, lt && lt.trim(), true);
+    }
+
+    /* ② 시간대별 · 미세먼지 · 자외선 · 일출몰 */
+    const OM_SNAP={"cur":{"apparent_temperature":13.8},"hourly":{"time":["2026-12-05T01:00","2026-12-05T02:00","2026-12-05T03:00","2026-12-05T04:00","2026-12-05T05:00","2026-12-05T06:00","2026-12-05T07:00","2026-12-05T08:00","2026-12-05T09:00","2026-12-05T10:00","2026-12-05T11:00","2026-12-05T12:00","2026-12-05T13:00","2026-12-05T14:00","2026-12-05T15:00","2026-12-05T16:00","2026-12-05T17:00","2026-12-05T18:00","2026-12-05T19:00","2026-12-05T20:00","2026-12-05T21:00","2026-12-05T22:00","2026-12-05T23:00","2026-12-06T00:00","2026-12-06T01:00","2026-12-06T02:00","2026-12-06T03:00","2026-12-06T04:00","2026-12-06T05:00","2026-12-06T06:00"],"temperature_2m":[14.2,13.9,13.9,14.2,14.4,14.5,14.6,14.7,15.3,16.6,18.3,19.5,19.9,19.9,19.9,19.9,19.5,19.7,20,20.2,20.4,20.4,20.5,20.6,20.7,20.8,20.8,20.7,20.5,20.6],"precipitation_probability":[0,0,0,1,3,4,1,0,0,15,36,51,53,48,49,61,79,90,90,84,80,82,86,90,94,97,100,100,100,100],"weather_code":[0,1,1,1,1,3,2,1,0,0,1,1,1,1,1,1,1,3,3,1,1,1,1,1,1,1,1,51,51,55]},"daily":{"time":["2026-12-05","2026-12-06","2026-12-07"],"sunrise":["2026-12-05T07:07","2026-12-06T07:08","2026-12-07T07:09"],"sunset":["2026-12-05T17:10","2026-12-06T17:10","2026-12-07T17:10"],"uv_index_max":[3.65,0.9,1.1]},"aq":{"pm10":32.4,"pm2_5":30.3,"dust":2}};
+
+    // 한국 환경부 기준 등급
+    const pm10G=v=>v<=30?[1,'좋음']:v<=80?[2,'보통']:v<=150?[3,'나쁨']:[4,'매우나쁨'];
+    const pm25G=v=>v<=15?[1,'좋음']:v<=35?[2,'보통']:v<=75?[3,'나쁨']:[4,'매우나쁨'];
+    const uvG=v=>v<3?[1,'낮음']:v<6?[2,'보통']:v<8?[3,'높음']:v<11?[4,'매우높음']:[5,'위험'];
+    const tile=(label,val,unit,g)=>`<div><small>${label}</small><span class="v">${val}<i>${unit||''}</i></span>${g?`<span class="grade g${g[0]}">${g[1]}</span>`:''}</div>`;
+
+    function renderOM(d){
+      // 지금 체감
+      if(d.cur && d.cur.apparent_temperature!=null){ meta.feel=`체감 ${Math.round(d.cur.apparent_temperature)}℃`; drawMeta(); }
+      // 시간대별 (지금부터 24시간)
+      const h=d.hourly, nowH=jstNow().slice(0,13);
+      let start=h.time.findIndex(t=>t.slice(0,13)>=nowH);
+      if(start<0) start=h.time.length;
+      const rows=[];
+      for(let i=start;i<Math.min(h.time.length,start+24);i++){
+        const hr=+h.time[i].slice(11,13), first=i===start;
+        const lbl=first?'지금':(hr===0?`${+h.time[i].slice(8,10)}일`:`${hr}시`);
+        const p=h.precipitation_probability?.[i];
+        rows.push(`<div class="${first?'now':''}${hr===0&&!first?' day':''}">${lbl}<span class="e">${WMO[h.weather_code[i]]||'🌡️'}</span>`
+          +`<span class="t">${Math.round(h.temperature_2m[i])}°</span>${p!=null?`<span class="rp">☂${p}%</span>`:''}</div>`);
+      }
+      $('wxHours').innerHTML=rows.join('');
+      $('wxHours').previousElementSibling.style.display=$('wxHours').style.display=rows.length?'':'none';
+      // 공기 · 생활 정보
+      const today=jstDate(), di=Math.max(0,d.daily.time.indexOf(today));
+      const a=d.aq||{}, tiles=[];
+      if(a.pm10!=null) tiles.push(tile('미세먼지',Math.round(a.pm10),'㎍',pm10G(a.pm10)));
+      if(a.pm2_5!=null) tiles.push(tile('초미세먼지',Math.round(a.pm2_5),'㎍',pm25G(a.pm2_5)));
+      if(a.dust!=null) tiles.push(tile('황사',Math.round(a.dust),'㎍',pm10G(a.dust)));
+      const uv=d.daily.uv_index_max?.[di];
+      if(uv!=null) tiles.push(tile('자외선 최고',Math.round(uv),'',uvG(uv)));
+      if(d.daily.sunrise?.[di]) tiles.push(tile('해 뜨는 시각',d.daily.sunrise[di].slice(11,16)));
+      if(d.daily.sunset?.[di]) tiles.push(tile('해 지는 시각',d.daily.sunset[di].slice(11,16)));
+      $('wxAir').innerHTML=tiles.join('');
+      // 기상청 자료가 없을 때만 Open-Meteo 날씨로 지금 칸 채우기
+      if($('wxTemp').textContent==='--' && start<h.time.length){
+        $('wxTemp').textContent=Math.round(h.temperature_2m[start]);
+        $('wxEmoji').textContent=WMO[h.weather_code[start]]||'🌤️';
+        $('wxDesc').textContent='지금 '+(WMO_KO[h.weather_code[start]]||'');
+      }
+    }
+    async function liveOM(){
+      const ll='latitude=33.5902&longitude=130.4017&timezone=Asia%2FTokyo';
+      const [f,a]=await Promise.all([
+        getJSON('https://api.open-meteo.com/v1/forecast?'+ll+'&current=apparent_temperature'
+          +'&hourly=temperature_2m,precipitation_probability,weather_code'
+          +'&daily=sunrise,sunset,uv_index_max&forecast_days=3'),
+        getJSON('https://air-quality-api.open-meteo.com/v1/air-quality?'+ll+'&current=pm10,pm2_5,dust&forecast_days=1').catch(()=>null)
+      ]);
+      renderOM({cur:f.current, hourly:f.hourly, daily:f.daily, aq:a&&a.current});
+    }
+
+    // 받아 둔 자료로 먼저 보여 주고 → 열 때 최신 자료로 바꾸기 (연결 안 되면 받아 둔 자료 그대로)
+    try{ renderJMA(WX_SNAP.fc, WX_SNAP.ob, WX_SNAP.lt, false); }catch(e){}
+    try{ renderOM(OM_SNAP); }catch(e){}
+    // 인터넷 연결되면 바로 최신으로 → 열어 둔 동안 계속 새로고침
+    // (기상청 관측은 10분마다 새로 나와서 2분마다 확인, 시간대별·공기 정보는 10분마다)
+    const refreshJMA=()=>liveJMA().catch(()=>{}), refreshOM=()=>liveOM().catch(()=>{});
+    refreshJMA(); refreshOM();
+    setInterval(refreshJMA, 2*60*1000);
+    setInterval(refreshOM, 10*60*1000);
+    document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ refreshJMA(); refreshOM(); } });
+    window.addEventListener('online',()=>{ refreshJMA(); refreshOM(); });
+  })();
+</script>
+</body>
+</html>
